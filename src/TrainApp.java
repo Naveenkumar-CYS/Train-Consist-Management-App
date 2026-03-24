@@ -1,17 +1,24 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
 
 public class TrainApp {
 
     public static void main(String[] args) {
 
-
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> trainConsist = new ArrayList<>();
+        // Create LinkedHashSet for train formation
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
-        System.out.println("Train initialized successfully.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        // Add bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
+        // Attempt to add duplicate
+        trainFormation.add("Sleeper"); // duplicate (ignored)
+
+        // Display formation (in insertion order)
+        System.out.println("Final Train Formation: " + trainFormation);
     }
 }
