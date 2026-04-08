@@ -1,17 +1,45 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.*;
+
+class Bogie {
+    String name;
+    String type;
+
+    Bogie(String name, String type) {
+        this.name = name;
+        this.type = type;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String toString() {
+        return name;
+    }
+}
 
 public class TrainApp {
 
     public static void main(String[] args) {
 
-
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> trainConsist = new ArrayList<>();
+        // Create list of bogies
+        List<Bogie> bogies = new ArrayList<>();
+        bogies.add(new Bogie("Sleeper1", "Sleeper"));
+        bogies.add(new Bogie("Sleeper2", "Sleeper"));
+        bogies.add(new Bogie("AC1", "AC Chair"));
+        bogies.add(new Bogie("FC1", "First Class"));
 
-        System.out.println("Train initialized successfully.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        // Group bogies by type
+        Map<String, List<Bogie>> grouped =
+                bogies.stream()
+                        .collect(Collectors.groupingBy(Bogie::getType));
 
+        // Display grouped result
+        for (Map.Entry<String, List<Bogie>> entry : grouped.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
     }
 }
