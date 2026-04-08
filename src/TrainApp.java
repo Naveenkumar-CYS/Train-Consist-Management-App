@@ -1,17 +1,25 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.*;
 
 public class TrainApp {
 
     public static void main(String[] args) {
 
-
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> trainConsist = new ArrayList<>();
+        // Bogie-capacity mapping
+        HashMap<String, Integer> bogieCapacity = new HashMap<>();
 
-        System.out.println("Train initialized successfully.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 56);
+        bogieCapacity.put("First Class", 48);
 
+        // Filter bogies with capacity >= 60 using Streams
+        bogieCapacity.entrySet()
+                .stream()
+                .filter(entry -> entry.getValue() >= 60)
+                .forEach(entry ->
+                        System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue())
+                );
     }
 }
