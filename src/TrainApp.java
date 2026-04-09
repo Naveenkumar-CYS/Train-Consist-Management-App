@@ -1,54 +1,44 @@
-import java.util.*;
-import java.util.stream.*;
-
-class Bogie {
-    String name;
-    int capacity;
-
-    Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
+class EmptyTrainException extends Exception {
+    public EmptyTrainException(String message) {
+        super(message);
     }
 }
 
 public class TrainApp {
 
+    // Search method with validation
+    public static boolean searchBogie(String[] bogies, String key) throws EmptyTrainException {
+
+        if (bogies.length == 0) {
+            throw new EmptyTrainException("Train has no bogies to search.");
+        }
+
+        for (String b : bogies) {
+            if (b.equals(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create large dataset
-        List<Bogie> bogies = new ArrayList<>();
-        for (int i = 1; i <= 10000; i++) {
-            bogies.add(new Bogie("Bogie" + i, (i % 100) + 1));
-        }
+        String[] bogieIds = {}; // empty array
+        String searchId = "BG101";
 
-        // Loop-based filtering
-        long startLoop = System.nanoTime();
+        try {
+            boolean found = searchBogie(bogieIds, searchId);
 
-        List<Bogie> loopResult = new ArrayList<>();
-        for (Bogie b : bogies) {
-            if (b.capacity > 60) {
-                loopResult.add(b);
+            if (found) {
+                System.out.println("Bogie ID " + searchId + " found.");
+            } else {
+                System.out.println("Bogie ID " + searchId + " not found.");
             }
+
+        } catch (EmptyTrainException e) {
+            System.out.println("Error: " + e.getMessage());
         }
-
-        long endLoop = System.nanoTime();
-        long loopTime = endLoop - startLoop;
-
-        // Stream-based filtering
-        long startStream = System.nanoTime();
-
-        List<Bogie> streamResult = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
-
-        long endStream = System.nanoTime();
-        long streamTime = endStream - startStream;
-
-        // Display results
-        System.out.println("Loop Time: " + loopTime + " ns");
-        System.out.println("Stream Time: " + streamTime + " ns");
-        System.out.println("Results equal: " + (loopResult.size() == streamResult.size()));
     }
 }
