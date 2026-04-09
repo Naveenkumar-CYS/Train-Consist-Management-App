@@ -1,13 +1,16 @@
 import java.util.*;
-import java.util.stream.*;
 
-class Bogie {
-    String name;
+class PassengerBogie {
+    String type;
     int capacity;
 
-    Bogie(String name, int capacity) {
-        this.name = name;
+    PassengerBogie(String type, int capacity) {
+        this.type = type;
         this.capacity = capacity;
+    }
+
+    public String toString() {
+        return type + " -> Capacity: " + capacity;
     }
 }
 
@@ -17,38 +20,27 @@ public class TrainApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create large dataset
-        List<Bogie> bogies = new ArrayList<>();
-        for (int i = 1; i <= 10000; i++) {
-            bogies.add(new Bogie("Bogie" + i, (i % 100) + 1));
-        }
+        // Create list of passenger bogies
+        List<PassengerBogie> bogies = new ArrayList<>();
+        bogies.add(new PassengerBogie("Sleeper", 72));
+        bogies.add(new PassengerBogie("AC Chair", 56));
+        bogies.add(new PassengerBogie("First Class", 48));
 
-        // Loop-based filtering
-        long startLoop = System.nanoTime();
-
-        List<Bogie> loopResult = new ArrayList<>();
-        for (Bogie b : bogies) {
-            if (b.capacity > 60) {
-                loopResult.add(b);
+        // Bubble Sort (descending order)
+        int n = bogies.size();
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (bogies.get(j).capacity < bogies.get(j + 1).capacity) {
+                    PassengerBogie temp = bogies.get(j);
+                    bogies.set(j, bogies.get(j + 1));
+                    bogies.set(j + 1, temp);
+                }
             }
         }
 
-        long endLoop = System.nanoTime();
-        long loopTime = endLoop - startLoop;
-
-        // Stream-based filtering
-        long startStream = System.nanoTime();
-
-        List<Bogie> streamResult = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
-
-        long endStream = System.nanoTime();
-        long streamTime = endStream - startStream;
-
-        // Display results
-        System.out.println("Loop Time: " + loopTime + " ns");
-        System.out.println("Stream Time: " + streamTime + " ns");
-        System.out.println("Results equal: " + (loopResult.size() == streamResult.size()));
+        // Display sorted bogies
+        for (PassengerBogie b : bogies) {
+            System.out.println(b);
+        }
     }
 }
